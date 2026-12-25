@@ -7,7 +7,7 @@ const FOCO = 900;        // perspectiva
 const FONDO = 320;       // profundidad de la caja
 const GROSOR = 36;       // grosor 3D de cada palabra
 const MAXIMO = 160;      // límite de palabras
-const COLORES = ["#ff4fa3", "#4dffc3", "#ffd84d", "#4db8ff", "#b98cff", "#ff8a4d"];
+const COLORES = ["#00ff41", "#00c433", "#008f11", "#39ff6a", "#00a82a"];
 
 let W, H, suelo, palabras = [], gravedad = true, agarrada = null, color = 0;
 const raton = { x: 0, y: 0 };
@@ -19,6 +19,26 @@ function ajustar() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   suelo = H - form.offsetHeight - 28;
+  lluvia.width = W; lluvia.height = H;
+  gotas = Array.from({ length: Math.ceil(W / 16) }, () => Math.floor(Math.random() * H / 16));
+}
+
+// ---------- Lluvia Matrix ----------
+const lluvia = document.createElement("canvas");
+const gl = lluvia.getContext("2d");
+const SIGNOS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789";
+let gotas = [], tic = 0;
+
+function llover() {
+  if (tic++ % 3) return;
+  gl.fillStyle = "rgba(0,0,0,.12)";
+  gl.fillRect(0, 0, W, H);
+  gl.font = "14px monospace";
+  gotas.forEach((y, i) => {
+    gl.fillStyle = Math.random() < 0.05 ? "#39ff6a" : "#00a82a";
+    gl.fillText(SIGNOS[Math.floor(Math.random() * SIGNOS.length)], i * 16, y * 16);
+    gotas[i] = y * 16 > H && Math.random() < 0.03 ? 0 : y + 1;
+  });
 }
 
 // ---------- Sprites pixel ASCII ----------
@@ -67,8 +87,8 @@ function crear(texto, x, y) {
     y: y ?? 10,
     z: Math.random() * (FONDO - GROSOR),
     vx: (Math.random() - 0.5) * 6, vy: 0, vz: (Math.random() - 0.5) * 3,
-    frente: sprite(mapa, p, tono, "#", "rgba(255,255,255,.75)"),
-    lado: sprite(mapa, p, tono, ":", "rgba(13,11,36,.8)")
+    frente: sprite(mapa, p, tono, "#", "rgba(0,0,0,.75)"),
+    lado: sprite(mapa, p, tono, ":", "rgba(0,0,0,.85)")
   });
   if (palabras.length > MAXIMO) palabras.shift();
 }
@@ -143,7 +163,7 @@ function linea(a, b) {
 }
 
 function dibujarSala() {
-  ctx.strokeStyle = "#3b347a";
+  ctx.strokeStyle = "#0b5c1e";
   ctx.setLineDash([2, 6]);
   for (let x = 0; x <= W; x += W / 12) {
     linea([x, suelo, 0], [x, suelo, FONDO]);
@@ -159,6 +179,10 @@ function dibujarSala() {
 
 function dibujar() {
   ctx.clearRect(0, 0, W, H);
+  llover();
+  ctx.globalAlpha = 0.4;
+  ctx.drawImage(lluvia, 0, 0);
+  ctx.globalAlpha = 1;
   dibujarSala();
   const orden = [...palabras].sort((a, b) => b.z - a.z);
   for (const a of orden) {
@@ -215,8 +239,8 @@ function bucle() {
 async function iniciar() {
   try { await document.fonts.load('8px "Press Start 2P"'); } catch {}
   ajustar();
-  crear("GIFT", W * 0.25, 20);
-  crear("HUB", W * 0.55, 20);
+  crear("WORD", W * 0.25, 20);
+  crear("PIXELS", W * 0.55, 20);
   bucle();
 }
 iniciar();
