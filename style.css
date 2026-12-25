@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --fondo: #0d0b24;
+  --texto: #f4f1ff;
+  --rosa: #ff4fa3;
+  --menta: #4dffc3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--fondo); }
+body { font-family: "Press Start 2P", monospace; color: var(--texto); }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+#consola {
+  position: fixed; left: 12px; right: 12px; bottom: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 12px; background: var(--fondo);
+  border: 4px solid var(--menta); box-shadow: 8px 8px 0 var(--rosa);
+}
+label { color: var(--menta); font-size: 11px; }
+input {
+  flex: 1 1 220px; min-width: 0; padding: 8px;
+  background: transparent; border: 0; color: var(--texto);
+  font: 16px "Press Start 2P", monospace; caret-color: var(--rosa);
+}
+button {
+  padding: 10px; font: 10px "Press Start 2P", monospace; cursor: pointer;
+  background: var(--fondo); color: var(--texto); border: 2px solid var(--texto);
+}
+button:hover { background: var(--rosa); border-color: var(--rosa); color: var(--fondo); }
+input:focus-visible, button:focus-visible { outline: 3px dashed var(--rosa); outline-offset: 2px; }
