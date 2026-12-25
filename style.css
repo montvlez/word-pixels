@@ -1,9 +1,9 @@
 :root {
   color-scheme: dark;
-  --fondo: #0d0b24;
-  --texto: #f4f1ff;
-  --rosa: #ff4fa3;
-  --menta: #4dffc3;
+  --fondo: #000;
+  --texto: #00ff41;
+  --rosa: #b6ffc8;
+  --menta: #00ff41;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--fondo); }
@@ -28,3 +28,10 @@ button {
 }
 button:hover { background: var(--rosa); border-color: var(--rosa); color: var(--fondo); }
 input:focus-visible, button:focus-visible { outline: 3px dashed var(--rosa); outline-offset: 2px; }
+
+#consola { box-shadow: 0 0 18px var(--menta), inset 0 0 18px rgba(0,255,65,.25); border-width: 2px; }
+body { text-shadow: 0 0 6px var(--menta); }
+button:hover { text-shadow: none; }
+input::placeholder { color: #0a8f2c; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.3) 2px 4px); }
